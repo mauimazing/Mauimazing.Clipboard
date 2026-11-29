@@ -85,6 +85,55 @@
 
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="16">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Images" Style="{StaticResource CardTitle}" />
+                        <Label Text="Copy puts the sample image on the clipboard. Paste shows the image that is on the clipboard, wherever it was copied." Style="{StaticResource Caption}" />
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                            <Label Text="SetImageAsync(stream)" Style="{StaticResource Code}" />
+                            <Label Text="Copies the sample image as PNG" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                        <Button Grid.Column="1" Text="Copy" Command="{Binding CopyImageCommand}" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                            <Label Text="HasImage" Style="{StaticResource Code}" />
+                            <Label Text="Whether the clipboard holds an image right now" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1" Text="{Binding HasImageResult}" Style="{StaticResource CodeResult}" />
+                        <Button Grid.Column="2" Text="Check" Command="{Binding CheckImageCommand}" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                            <Label Text="GetImageAsync()" Style="{StaticResource Code}" />
+                            <Label Text="Pastes the image as PNG" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                        <Button Grid.Column="1" Text="Paste" Command="{Binding PasteImageCommand}" />
+                    </Grid>
+
+                    <Image Source="{Binding PastedImage}"
+                           IsVisible="{Binding HasPastedImage}"
+                           HeightRequest="200"
+                           Aspect="AspectFit"
+                           SemanticProperties.Description="The pasted image" />
+
+                    <Grid ColumnDefinitions="Auto,*">
+                        <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                           IsVisible="{Binding IsBusy}"
+                                           WidthRequest="20"
+                                           HeightRequest="20"
+                                           Margin="0,0,12,0" />
+                        <Label Grid.Column="1" Text="{Binding ImageStatus}" VerticalOptions="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="16">
                     <Label Text="API" Style="{StaticResource CardTitle}" />
 
                     <VerticalStackLayout Spacing="2">

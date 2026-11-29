@@ -5,15 +5,20 @@ A small .NET MAUI app for Android, iOS, Mac Catalyst and Windows that shows how 
 ## What it shows
 
 - **Clipboard support:** whether the platform has a clipboard that the plugin can use (`IRichClipboard.IsSupported`), with a short note on the clipboard of the platform.
+- **Images:** **Copy** puts a sample image on the clipboard with `SetImageAsync`, **Check** reads `HasImage`, and **Paste** shows the image that is on the clipboard with `GetImageAsync`. To see both directions, paste the sample image in another app, and copy an image in another app before you tap Paste.
 - **API:** the calls the app makes and what they return on this device: the injected `IRichClipboard`, the static `RichClipboard.Default`, and a check that both return the same instance.
 - **Device:** platform, OS version, model, idiom and whether it runs on a physical device or an emulator/simulator.
 
-The interesting code is in two files:
+The interesting code is in these files:
 
 | File | What it does |
 | ---- | ------------ |
 | [`MauiProgram.cs`](Mauimazing.Clipboard.Sample/MauiProgram.cs) | Registers the plugin with `UseMauimazingClipboard()` |
-| [`MainViewModel.cs`](Mauimazing.Clipboard.Sample/MainViewModel.cs) | Gets `IRichClipboard` injected and reads `IsSupported` |
+| [`MainViewModel.cs`](Mauimazing.Clipboard.Sample/MainViewModel.cs) | Gets `IRichClipboard` injected, copies the sample image and pastes the image on the clipboard |
+| [`App.xaml.cs`](Mauimazing.Clipboard.Sample/App.xaml.cs) | Reads `HasImage` again when the window becomes active, so the value is right when you come back from another app |
+| [`MainActivity.cs`](Mauimazing.Clipboard.Sample/Platforms/Android/MainActivity.cs) | Does the same in `OnWindowFocusChanged`, because Android only shows the clipboard to a window that has the focus |
+
+The sample image is [`Resources/Raw/sample.png`](Mauimazing.Clipboard.Sample/Resources/Raw/sample.png). Its corners are transparent, so you can see that transparency survives a copy and a paste.
 
 ## Requirements
 
@@ -61,6 +66,7 @@ dotnet run --project samples/Mauimazing.Clipboard.Sample -f net10.0-windows10.0.
 ## Troubleshooting
 
 - **Android: `XA0137` (`run-as` failed) or "Activity class does not exist".** Unlock the emulator or phone and run again. Android doesn't create app data or start new apps until the device has been unlocked once after boot.
+- **iOS Simulator: Paste finds no image although `HasImage` is `true`.** iOS asks the user before an app pastes what another app copied. Some simulators can't show that question and refuse the paste instead (seen with iOS 27.0). That includes what you copied on the Mac, which the simulator takes over into its pasteboard. An image that the sample copied itself always pastes. On an iPhone, iOS asks and the paste works.
 - **iOS or Mac Catalyst: "This version of .NET for iOS requires Xcode …".** Your Xcode doesn't match the installed workload. Install the Xcode version from the message, or update the workload with `dotnet workload update`.
 
 ## Using the plugin in your own app

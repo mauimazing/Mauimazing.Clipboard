@@ -26,7 +26,13 @@
 		<PackageReference Include="Microsoft.Maui.Core" />
 	</ItemGroup>
 
+	<PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+		<!-- The Android resources of the library, such as the paths of its file provider, sit next to the other platform files. -->
+		<MonoAndroidResourcePrefix>Platforms\Android\Resources</MonoAndroidResourcePrefix>
+	</PropertyGroup>
+
 	<ItemGroup>
+		<Using Include="Microsoft.Maui.ApplicationModel" />
 		<Using Include="Microsoft.Maui.Hosting" />
 	</ItemGroup>
 
