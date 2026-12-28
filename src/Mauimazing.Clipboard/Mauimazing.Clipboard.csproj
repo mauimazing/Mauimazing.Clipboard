@@ -17,7 +17,7 @@
 	<PropertyGroup Label="Package">
 		<PackageId>Com.Mauimazing.Clipboard</PackageId>
 		<!-- Managed by release-please. Do not edit by hand. -->
-		<VersionPrefix>0.0.0</VersionPrefix> <!-- x-release-please-version -->
+		<VersionPrefix>0.1.0</VersionPrefix> <!-- x-release-please-version -->
 		<Title>Mauimazing.Clipboard</Title>
 		<Description>Images, files and HTML on the clipboard for .NET MAUI: copy and paste what the text-only clipboard of .NET MAUI can't, and react when the clipboard changes. IRichClipboard API for Android, iOS, Mac Catalyst and Windows with dependency injection support.</Description>
 		<PackageTags>maui;dotnet-maui;clipboard;pasteboard;copy-paste;rich-clipboard;image;files;html;uipasteboard;clipboardmanager;ios;android;windows;maccatalyst;mauimazing</PackageTags>
