@@ -49,7 +49,7 @@
 	<ItemGroup>
 		<!--
 			The sample references the library source so you can test changes straight away.
-			In your own app, install the NuGet package instead: dotnet add package Mauimazing.Clipboard
+			In your own app, install the NuGet package instead: dotnet add package Com.Mauimazing.Clipboard
 		-->
 		<ProjectReference Include="..\..\src\Mauimazing.Clipboard\Mauimazing.Clipboard.csproj" />
 	</ItemGroup>

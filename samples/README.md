@@ -74,7 +74,7 @@ dotnet run --project samples/Mauimazing.Clipboard.Sample -f net10.0-windows10.0.
 The sample uses a project reference so it always builds against the latest library source. In your own app, install the NuGet package instead:
 
 ```shell
-dotnet add package Mauimazing.Clipboard
+dotnet add package Com.Mauimazing.Clipboard
 ```
 
 Then follow [Installation](../README.md#installation) and [Usage](../README.md#usage) in the main README.
